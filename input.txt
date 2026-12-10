@@ -1,0 +1,6 @@
+*> Это тестовый конфиг
+(def PORT 8080.0);
+(def TIMEOUT 60.5);
+
+|PORT|
+|TIMEOUT|
