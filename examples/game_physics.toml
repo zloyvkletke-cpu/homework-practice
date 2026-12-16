@@ -1,0 +1,15 @@
+GRAVITY = 9.8
+JUMP_SPEED = 5.5
+FRICTION = 0.0
+SPAWN_POINTS = [
+    0.0,
+    12.5,
+    25.0,
+]
+LEVEL_SCALES = [
+    1.0,
+    [
+        1.25,
+        1.5,
+    ],
+]
