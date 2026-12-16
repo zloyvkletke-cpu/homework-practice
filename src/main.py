@@ -31,8 +31,11 @@ def read_file(filepath):
     try:
         with open(filepath, "r", encoding=FILE_ENCODING) as file:
             return file.read()
-    except FileNotFoundError:
-        print(f"Ошибка: Файл '{filepath}' не найден.", file=sys.stderr)
+    except (OSError, UnicodeDecodeError) as err:
+        print(
+            f"Ошибка чтения файла '{filepath}': {err}",
+            file=sys.stderr,
+        )
         sys.exit(EXIT_FAILURE)
 
 
