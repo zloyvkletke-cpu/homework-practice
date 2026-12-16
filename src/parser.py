@@ -42,7 +42,7 @@ class ConfigTransformer(Transformer):
     @v_args(inline=True)
     def array(self, *items):
         """Создает список значений для массива."""
-        return list(items)
+        return [item for item in items if item is not None]
 
     @v_args(inline=True)
     def const_def(self, name, value):
