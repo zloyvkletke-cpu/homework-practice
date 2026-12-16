@@ -15,3 +15,5 @@ result.toml
 *.toml
 
 !examples/*.toml
+
+README.pdf
