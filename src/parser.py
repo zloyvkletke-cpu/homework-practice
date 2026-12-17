@@ -7,7 +7,7 @@ GRAMMAR = r"""
     const_def: "(" "def" NAME value ")" ";"
     eval_expr: "|" NAME "|"
     
-    ?value: NUMBER | array
+    value: NUMBER | array
     
     array: "list" "(" [value ("," value)*] ")"
     
@@ -34,10 +34,12 @@ class ConfigTransformer(Transformer):
         """Возвращает сам трансформер, чтобы был доступ к .results."""
         return self
 
-    @v_args(inline=True)
-    def NUMBER(self, token):
-        """Преобразует строковое представление в float."""
-        return float(token)
+    def value(self, children):
+        """Преобразует токен NUMBER в float, массив не меняет."""
+        item = children[0]
+        if isinstance(item, str):
+            return float(item)
+        return item
 
     @v_args(inline=True)
     def array(self, *items):
